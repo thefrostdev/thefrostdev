@@ -1,35 +1,18 @@
-### Hey, I'm Frost 👋
+### Hi there
 
-I build **Beacon Firewall**, runtime security for autonomous AI agents.
+I'm Frost, building **[Beacon Firewall](https://github.com/thefrostdev/beacon)** ([beaconfirewall.com](https://beaconfirewall.com)): an offline, deterministic runtime firewall in pure Rust for autonomous AI agents and MCP servers.
 
-Beacon sits at the tool-call boundary for Claude Code, Cursor, Codex, OpenClaw, and MCP agents. It checks every action an agent is about to take and holds the dangerous ones before they run.
+What happens if your AI agent gets hacked while you're asleep? Beacon puts a local enforcement layer between your agent and the shell, filesystem, network, and MCP tools so the agent is never the final authority on whether its own actions are safe.
 
-- 100% offline, one small binary
-- Pure Rust, no model of any kind
-- 100% open source under AGPL-3.0
+### Live in Beacon v0.20.0
+- **`beacon.lock` MCP Pinning:** lock MCP server tool manifests and hashes so rug-pulled or mutated tool descriptions fail closed before execution.
+- **Self-Protection (`SELF_PROTECT_*`):** anti-tampering rules that block agents from modifying, disabling, or bypassing their own Beacon config, lockfiles, or hooks.
+- **Phone Companion & Privacy:** leave an agent running overnight, get a phone alert on `HOLD`, and tap Stop or Allow Once ([privacy architecture](https://github.com/thefrostdev/beacon/blob/main/docs/phone-companion-privacy.md)).
+- **One-Click Installers:** native macOS, Linux, and Windows `.exe` installer, plus Homebrew (`brew install thefrostdev/tap/beacon`) and multi-arch Docker (`ghcr.io/thefrostdev/beacon:v0.20.0`).
 
-You can't trick Beacon. There's no AI in it to trick.
-
-#### What Beacon does
-
-- **Deterministic pure-Rust kernel:** checks tool calls locally with fixed rules. No AI model involved.
-- **[`beacon.lock`](https://github.com/thefrostdev/beacon/blob/main/docs/beacon-lock.md) MCP tool pinning:** pin the MCP tools you approve. Unpinned or changed tools are blocked. Available on `main`, coming in the next release.
-- **Self-Protection (planned for the next release):** hold agent attempts to change Beacon's policies, lockfile, audit logs, or agent hooks.
-- **SARIF GitHub Code Scanning Action:** send Beacon findings to GitHub Code Scanning as SARIF.
-- **[Local attack playground](https://github.com/thefrostdev/beacon/tree/main/playground):** replay a dummy attack on your own machine, offline, with Beacon off and then on.
-
-#### Get Beacon
-
-- [Beacon Firewall](https://github.com/thefrostdev/beacon): source code, docs, and releases
-- [One-click starter template](https://github.com/thefrostdev/beacon-agent-starter): start a Claude Code or MCP agent project protected by Beacon
-- [Homebrew tap](https://github.com/thefrostdev/homebrew-tap): `brew install thefrostdev/tap/beacon`
-- [GitHub Marketplace Action](https://github.com/marketplace/actions/beacon-ai-agent-firewall): run Beacon in your CI
-- [Break Beacon challenge](https://beaconfirewall.com/red-team): try to bypass Beacon and report what you find
-
-<p>
-  <a href="https://beaconfirewall.com"><b>beaconfirewall.com</b></a> •
-  <a href="https://codeberg.org/beaconfirewall/beacon"><b>Codeberg</b></a> •
-  <a href="https://x.com/beaconfirewall"><b>X @beaconfirewall</b></a> •
-  <a href="https://www.reddit.com/r/BeaconFirewall/"><b>r/BeaconFirewall</b></a> •
-  <a href="mailto:contact@beaconfirewall.com"><b>contact@beaconfirewall.com</b></a>
-</p>
+### Beacon Ecosystem
+- [thefrostdev/beacon](https://github.com/thefrostdev/beacon) - core Rust firewall engine, hooks for Claude Code, Cursor, Codex, OpenClaw, and MCP proxy (`AGPL-3.0`)
+- [thefrostdev/beacon-agent-starter](https://github.com/thefrostdev/beacon-agent-starter) - public GitHub template repo with Beacon pre-wired in CI + SARIF code scanning
+- [thefrostdev/homebrew-tap](https://github.com/thefrostdev/homebrew-tap) - official Homebrew formula (`brew install thefrostdev/tap/beacon`)
+- [GitHub Marketplace Action](https://github.com/marketplace/actions/beacon-ai-agent-firewall) - drop-in CI security gate (`uses: thefrostdev/beacon@v0`)
+- [Break Beacon Challenge](https://github.com/thefrostdev/beacon/blob/main/docs/break-beacon.md) - public red-team challenge, Hall of Fame, and credited MIT test cases
